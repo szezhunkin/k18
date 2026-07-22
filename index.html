@@ -1207,10 +1207,10 @@ body.theme-chaos .tv-progress-fill { background:linear-gradient(90deg,#FF00FF,#0
                 <button class="th-btn"        data-theme="aks"    onclick="setTheme('aks')">AK♠</button>
             </div>
             <div class="nav-tabs">
-                <button class="tab-btn active" onclick="switchView('main')">TV 监控</button>
+                <!-- <button class="tab-btn active" onclick="switchView('main')">TV 监控</button> -->
                 <button class="tab-btn" onclick="switchView('blinds')">盲注结构</button>
             </div>
-            <button class="cast-btn" id="castBtn" onclick="openCastModal()">📡 投屏</button>
+            <!-- <button class="cast-btn" id="castBtn" onclick="openCastModal()">📡 投屏</button> -->
             <button class="cast-btn" onclick="openSettingsModal()">⚙️ 设置</button>
             <button class="fs-btn" onclick="handleFullscreen()">⛶</button>
         </div>
@@ -1388,7 +1388,7 @@ body.theme-chaos .tv-progress-fill { background:linear-gradient(90deg,#FF00FF,#0
     <div class="aks-ctrl-overlay" id="aksCtrlOverlay">
         <button class="ctrl-btn" onclick="prevLevel()">◀ PREV</button>
         <button class="ctrl-btn primary" id="aksStartBtn" onclick="toggleTimer()">时间开始</button>
-        <button class="ctrl-btn" onclick="resetTimer()">充值</button>
+        <button class="ctrl-btn" onclick="resetTimer()">重置</button>
         <button class="ctrl-btn" onclick="nextLevel()">NEXT ▶</button>
         <button class="ctrl-btn" onclick="switchView('blinds')">盲注结构</button>
     </div>
