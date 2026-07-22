@@ -6,7 +6,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="mobile-web-app-capable" content="yes">
-    <title>PokerLeague Pro - Elite TV Table Clock</title>
+    <title>K18 - Elite TV Table Clock</title>
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
     <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
@@ -464,6 +464,7 @@ header {
 }
 .logo-text { font-family: 'Orbitron', sans-serif; font-size: 20px; font-weight: 900; letter-spacing: 4px; color: #fff; text-shadow: 0 0 18px var(--c-accent-glow); white-space: nowrap; }
 .logo-text span { color: var(--c-accent); }
+.logo-text #appMainName { color: #fff; }
 body.theme-chaos .logo-text { animation: chaosText 3s ease infinite; }
 @keyframes chaosText { 0%,100%{color:#FF00FF;} 33%{color:#00FFFF;} 66%{color:#FF8800;} }
 
@@ -760,6 +761,11 @@ body.theme-chaos .ctrl-btn.primary { color: #000; animation: chaosBtnPulse 2s ea
 .btn-delete-level { background: transparent; border: none; color: var(--danger-red); font-size: 18px; cursor: pointer; padding: 8px; border-radius: 7px; transition: all 0.2s; opacity: 0.7; }
 .btn-delete-level:hover { opacity: 1; transform: scale(1.1); }
 .modal-actions { display: flex; gap: 12px; }
+.settings-body { display: flex; flex-direction: column; gap: 16px; margin-bottom: 18px; }
+.settings-row { display: flex; flex-direction: column; gap: 6px; }
+.settings-row label { font-size: 13px; font-weight: 700; color: var(--text-muted); letter-spacing: 1px; }
+.settings-row input[type="text"] { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 10px 12px; color: #fff; font-size: 15px; font-family: inherit; outline: none; transition: border-color 0.2s; }
+.settings-row input[type="text"]:focus { border-color: var(--c-accent); }
 
 /* ════════════════════════════════════════
    BLINDS UP 升盲动画
@@ -914,6 +920,255 @@ body.theme-chaos .tv-progress-fill { background:linear-gradient(90deg,#FF00FF,#0
 .tv-waiting-text { font-size:13px; color:var(--text-muted); letter-spacing:3px; text-transform:uppercase; margin-top:20px; }
 
 /* ════════════════════════════════════════
+   RESPONSIVE — 平板 & 手机 全适配
+════════════════════════════════════════ */
+
+/* ── 平板 (≤1024px) ── */
+@media (max-width: 1024px) {
+    main {
+        grid-template-columns: 1fr;
+        gap: 14px;
+        padding: 14px;
+    }
+    header {
+        padding: 10px 16px;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    .logo-text { font-size: 16px; letter-spacing: 2px; }
+    .header-right { width: 100%; justify-content: center; }
+    .panel { padding: 14px; }
+    .stat-value { font-size: 22px; }
+    .ctrl-btn { padding: 10px 16px; font-size: 11px; }
+    .blind-block .value { font-size: clamp(20px, 4vw, 32px); }
+    .modal-overlay { padding: 16px; }
+    .modal-content { padding: 20px; border-radius: 16px; }
+
+    /* AKs 主题平板适配 */
+    .aks-main { grid-template-columns: 1fr 2.4fr 1fr; padding: clamp(6px, 1vh, 18px) clamp(16px, 2.5vw, 40px); }
+    #aksTimer { font-size: clamp(70px, 15vw, 200px); }
+}
+
+/* ── 手机 (≤768px) ── */
+@media (max-width: 768px) {
+    /* ─ Header ─ */
+    header {
+        padding: 8px 10px;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+    .logo-text { font-size: 14px; letter-spacing: 1px; }
+    .logo-zone { flex-shrink: 1; min-width: 0; }
+    .header-right {
+        width: 100%;
+        justify-content: center;
+        gap: 5px;
+    }
+
+    /* 主题按钮紧凑化 */
+    .theme-switcher { gap: 3px; flex-wrap: wrap; }
+    .th-btn { padding: 4px 8px; font-size: 10px; letter-spacing: 0.5px; }
+
+    /* 导航标签紧凑化 */
+    .nav-tabs { gap: 4px; }
+    .tab-btn { padding: 6px 12px; font-size: 11px; }
+
+    /* 功能按钮紧凑化 */
+    .cast-btn { padding: 5px 10px; font-size: 11px; }
+    .fs-btn { padding: 5px 8px; font-size: 12px; }
+
+    /* ─ 主布局单列 ─ */
+    main {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 10px;
+        overflow-y: auto;
+    }
+    #controllerView { overflow-y: auto; }
+
+    /* ─ 面板精简 ─ */
+    .panel { padding: 12px; border-radius: 12px; }
+    .panel-title { font-size: 10px; margin-bottom: 12px; }
+    .main-display-card { flex: none; min-height: 360px; display: flex; flex-direction: column; }
+
+    /* ─ 盲注横幅竖排 ─ */
+    .blinds-banner { flex-direction: column; gap: 6px; }
+    .blind-block { flex: none; padding: 6px 8px; border-radius: 8px; }
+    .blind-block .value { font-size: clamp(16px, 4vw, 24px); }
+    .blind-block label { font-size: 9px; margin-bottom: 2px; }
+
+    /* ─ 计时器 ─ */
+    .timer-zone { min-height: 120px; gap: 4px; }
+    #timer { font-size: clamp(48px, 14vw, 90px); letter-spacing: 2px; line-height: 1.1; }
+    #levelCenter { font-size: clamp(12px, 3.5vw, 20px); letter-spacing: 3px; }
+
+    /* ─ 控制按钮 ─ */
+    .ctrl-bar { gap: 6px; flex-wrap: wrap; }
+    .ctrl-btn { padding: 8px 12px; font-size: 10px; border-radius: 8px; }
+
+    /* ─ 统计卡片 ─ */
+    .stats-grid { gap: 10px; }
+    .stat-value { font-size: 18px; }
+    .stat-label { font-size: 9px; }
+    .stat-card { padding: 12px; border-radius: 10px; }
+
+    /* ─ 输入框 & 步进 ─ */
+    .chips-input { font-size: 16px; padding: 8px 10px; }
+    .step-btn { width: 36px; height: 36px; font-size: 16px; }
+    .stepper-row { flex-wrap: wrap; gap: 6px; }
+    .btn-eliminate-giant { height: 40px; font-size: 11px; }
+
+    /* ─ 级别列表 ─ */
+    .level-list { max-height: 40vh; }
+    .level-item { padding: 8px 10px; grid-template-columns: 36px 1fr 46px; }
+    .lvl-blinds { font-size: 13px; }
+    .lvl-num { font-size: 10px; }
+    .lvl-time { font-size: 10px; }
+
+    /* ─ 弹窗适配 ─ */
+    .modal-overlay { padding: 10px; align-items: flex-end; }
+    .modal-content { padding: 16px; border-radius: 14px 14px 0 0; max-height: 90vh; width: 100%; max-width: 100%; }
+    .modal-header { margin-bottom: 14px; padding-bottom: 10px; }
+    .modal-header h3 { font-size: 13px; letter-spacing: 1px; }
+    .modal-scroll-area { max-height: 50vh; }
+    .modal-level-row { padding: 6px 8px; font-size: 12px; }
+    .modal-level-row.break-row { font-size: 12px; }
+    .modal-row-label { font-size: 12px; }
+    .modal-actions { flex-direction: column; }
+
+    /* ─ 设置弹窗 ─ */
+    .settings-row input[type="text"] { font-size: 14px; padding: 8px 10px; }
+
+    /* ─ 投屏弹窗 ─ */
+    .cast-qr-wrap > div { padding: 8px; }
+    .cast-room-id { font-size: 18px; letter-spacing: 3px; }
+    .cast-hint { font-size: 11px; }
+
+    /* ─ Toast ─ */
+    .end-toast { padding: 24px 28px; width: 90%; max-width: 360px; }
+    .end-toast h2 { font-size: 20px; }
+    .end-toast p { font-size: 12px; }
+
+    /* ─ iOS 提示 ─ */
+    .ios-tip { max-width: 90%; font-size: 11px; padding: 10px 14px; }
+
+    /* ─ 升盲动画 ─ */
+    .bu-main { font-size: clamp(36px, 12vw, 80px); letter-spacing: 3px; }
+    .bu-level { font-size: clamp(12px, 3vw, 22px); letter-spacing: 4px; }
+    .bu-blinds { font-size: clamp(16px, 4vw, 30px); letter-spacing: 2px; }
+
+    /* ─ AKs 主题手机适配 ─ */
+    #aksView { overflow-y: auto; }
+    .aks-top-bar { padding: 8px 12px; flex-wrap: wrap; gap: 6px; }
+    .aks-logo-main { font-size: clamp(14px, 4vw, 22px); }
+    .aks-logo-sub { font-size: clamp(8px, 2vw, 12px); }
+    .aks-top-right { width: 100%; flex-direction: row; justify-content: space-between; align-items: center; }
+    .aks-theme-row { flex-wrap: wrap; gap: 3px; }
+    .aks-th-btn { padding: 3px 7px; font-size: 9px; }
+    .aks-main {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto auto;
+        padding: 10px 12px;
+        gap: 16px;
+    }
+    .aks-side { flex-direction: row; justify-content: space-around; gap: 16px; }
+    .aks-side.right { align-items: center; text-align: center; flex-direction: row; justify-content: space-around; }
+    #aksTimer { font-size: clamp(50px, 18vw, 100px); }
+    .aks-level-badge { font-size: clamp(12px, 3.5vw, 20px); letter-spacing: 4px; }
+    .aks-big-val { font-size: clamp(22px, 6vw, 40px); }
+    .aks-mid-val { font-size: clamp(16px, 4vw, 30px); }
+    .aks-blind-num { font-size: clamp(20px, 5vw, 40px); }
+    .aks-blind-sep { font-size: clamp(16px, 3vw, 30px); }
+    .aks-blinds-sub { font-size: clamp(8px, 2vw, 11px); }
+    .aks-adj-btn { width: clamp(28px, 8vw, 40px); height: clamp(28px, 8vw, 40px); font-size: clamp(14px, 4vw, 20px); }
+    .aks-ctrl-overlay { padding: 12px 14px 20px; gap: 8px; flex-wrap: wrap; }
+    .aks-bottom { padding: 8px 12px; }
+
+    /* ─ TV 大屏显示手机适配 ─ */
+    #displayView { padding: 2vh 3vw; }
+    .tv-header { flex-wrap: wrap; gap: 8px; }
+    #tvTimer { font-size: clamp(60px, 22vw, 160px); letter-spacing: 4px; }
+    .tv-blinds-row { flex-wrap: wrap; gap: 2vw; justify-content: center; }
+    .tv-blind-block .tv-bval { font-size: clamp(20px, 5vw, 40px); }
+    .tv-blind-divider { font-size: clamp(12px, 2vw, 20px); }
+    .tv-stats-row { flex-wrap: wrap; gap: 12px; padding: 10px 14px; }
+    .tv-stat-item span { font-size: clamp(12px, 3vw, 20px); }
+    .tv-level-badge { font-size: clamp(12px, 3vw, 20px); }
+}
+
+/* ── 小屏手机 (≤480px) ── */
+@media (max-width: 480px) {
+    /* ─ Header ─ */
+    header { padding: 6px 8px; }
+    .logo-text { font-size: 12px; letter-spacing: 0.5px; }
+    .th-btn { padding: 3px 6px; font-size: 9px; }
+    .tab-btn { padding: 5px 8px; font-size: 10px; }
+    .cast-btn { padding: 4px 7px; font-size: 10px; gap: 3px; }
+    .fs-btn { padding: 4px 6px; font-size: 11px; }
+
+    /* ─ 主区域 ─ */
+    main { padding: 8px; gap: 8px; }
+    .panel { padding: 10px; }
+    .main-display-card { min-height: 320px; display: flex; flex-direction: column; }
+
+    /* ─ 计时器 ─ */
+    .timer-zone { min-height: 100px; gap: 2px; }
+    #timer { font-size: clamp(36px, 12vw, 64px); letter-spacing: 1px; }
+    #levelCenter { font-size: clamp(10px, 4vw, 16px); letter-spacing: 2px; }
+
+    /* ─ 盲注 ─ */
+    .blinds-banner { gap: 4px; }
+    .blind-block { padding: 5px 6px; }
+    .blind-block .value { font-size: clamp(14px, 5vw, 20px); }
+    .blind-block label { font-size: 8px; margin-bottom: 1px; }
+
+    /* ─ 控制按钮 ─ */
+    .ctrl-bar { gap: 4px; }
+    .ctrl-btn { padding: 7px 10px; font-size: 9px; }
+
+    /* ─ 统计 ─ */
+    .stat-value { font-size: 16px; }
+    .stat-card { padding: 10px; }
+
+    /* ─ 弹窗 ─ */
+    .modal-content { padding: 14px; max-height: 94vh; }
+    .modal-header h3 { font-size: 12px; }
+    .modal-scroll-area { max-height: 45vh; }
+
+    /* ─ AKs 主题 ─ */
+    .aks-main { padding: 8px 8px; gap: 12px; }
+    #aksTimer { font-size: clamp(40px, 20vw, 70px); }
+    .aks-big-val { font-size: clamp(18px, 5vw, 30px); }
+    .aks-blind-num { font-size: clamp(16px, 4.5vw, 28px); }
+    .aks-adj-btn { width: 28px; height: 28px; font-size: 14px; }
+    .aks-ctrl-overlay { padding: 8px 8px 16px; gap: 6px; }
+    .aks-ctrl-overlay .ctrl-btn { padding: 6px 8px; font-size: 9px; }
+
+    /* ─ TV 模式 ─ */
+    #tvTimer { font-size: clamp(48px, 24vw, 100px); }
+    .tv-blind-block .tv-bval { font-size: clamp(16px, 5vw, 30px); }
+    .tv-stat-item span { font-size: clamp(10px, 3vw, 16px); }
+
+    /* ─ Toast ─ */
+    .end-toast { padding: 20px 20px; }
+    .end-toast h2 { font-size: 18px; letter-spacing: 2px; }
+}
+
+/* ── 触控优化 ── */
+@media (hover: none) and (pointer: coarse) {
+    /* 增大触控区域 */
+    .ctrl-btn { min-height: 44px; }
+    .th-btn { min-height: 36px; }
+    .tab-btn { min-height: 38px; }
+    .cast-btn { min-height: 38px; }
+    .step-btn { min-width: 44px; min-height: 44px; }
+    .aks-adj-btn { min-width: 44px; min-height: 44px; }
+    .close-modal { min-width: 44px; min-height: 44px; display: flex; align-items: center; justify-content: center; }
+    .btn-delete-level { min-width: 44px; min-height: 44px; }
+    .btn-move { min-height: 36px; }
+}
+
+/* ════════════════════════════════════════
    CHAOS CANVAS (particles)
 ════════════════════════════════════════ */
 #chaosCanvas {
@@ -938,9 +1193,9 @@ body.theme-chaos .tv-progress-fill { background:linear-gradient(90deg,#FF00FF,#0
 <!-- ══════════════════════════════════════
      控制器视图
 ══════════════════════════════════════ -->
-<div id="controllerView" style="display:flex;flex-direction:column;height:100dvh;overflow:hidden;">
+<div id="controllerView" style="display:flex;flex-direction:column;height:100dvh;overflow-y:auto;">
     <header>
-        <div class="logo-zone"><span class="logo-text">K18<span>德州扑克</span> </span></div>
+        <div class="logo-zone"><span class="logo-text" id="appLogoText"><span id="appMainName"></span><span id="appSubName"></span></span></div>
         <div class="header-right">
             <!-- 主题切换 -->
             <div class="theme-switcher" id="themeSwitcher">
@@ -956,6 +1211,7 @@ body.theme-chaos .tv-progress-fill { background:linear-gradient(90deg,#FF00FF,#0
                 <button class="tab-btn" onclick="switchView('blinds')">盲注结构</button>
             </div>
             <button class="cast-btn" id="castBtn" onclick="openCastModal()">📡 投屏</button>
+            <button class="cast-btn" onclick="openSettingsModal()">⚙️ 设置</button>
             <button class="fs-btn" onclick="handleFullscreen()">⛶</button>
         </div>
     </header>
@@ -981,7 +1237,7 @@ body.theme-chaos .tv-progress-fill { background:linear-gradient(90deg,#FF00FF,#0
                     </div>
                     <div class="blind-block">
                         <label>Next Level 下一级</label>
-                        <div class="value" style="color:var(--text-muted);font-size:26px;margin-top:6px;" id="nextBlindsDisplay">200 / 400</div>
+                        <div class="value" style="color:var(--text-muted);font-size:clamp(18px,3vw,26px);margin-top:6px;" id="nextBlindsDisplay">200 / 400</div>
                     </div>
                 </div>
                 <div class="timer-zone">
@@ -1030,11 +1286,11 @@ body.theme-chaos .tv-progress-fill { background:linear-gradient(90deg,#FF00FF,#0
                 <div style="display:flex;justify-content:space-between;align-items:baseline;">
                     <div>
                         <span style="font-size:10px;color:var(--text-muted);display:block;margin-bottom:3px;">Total 总量</span>
-                        <span class="stat-value" id="totalChipsDisplay" style="font-size:22px;">200,000</span>
+                        <span class="stat-value" id="totalChipsDisplay" style="font-size:clamp(16px,2vw,22px);">200,000</span>
                     </div>
                     <div style="text-align:right;">
                         <span style="font-size:10px;color:var(--text-muted);display:block;margin-bottom:3px;">Average 均码</span>
-                        <span class="stat-value" id="avgChipsDisplay" style="font-size:22px;">20,000</span>
+                        <span class="stat-value" id="avgChipsDisplay" style="font-size:clamp(16px,2vw,22px);">20,000</span>
                     </div>
                 </div>
             </div>
@@ -1049,8 +1305,8 @@ body.theme-chaos .tv-progress-fill { background:linear-gradient(90deg,#FF00FF,#0
                 </div>
                 <div class="modal-scroll-area" id="modalBlindsList"></div>
                 <div class="modal-actions">
-                    <button class="ctrl-btn primary" style="flex:1;" onclick="addNewLevel(false)">+ ADD LEVEL</button>
-                    <button class="ctrl-btn" style="flex:1;border-color:var(--break-green);color:var(--break-green);" onclick="addNewLevel(true)">+ ADD BREAK</button>
+                    <button class="ctrl-btn primary" style="flex:1;" onclick="addNewLevel(false)">+ 新增级别</button>
+                    <button class="ctrl-btn" style="flex:1;border-color:var(--break-green);color:var(--break-green);" onclick="addNewLevel(true)">+ 新增休息</button>
                 </div>
             </div>
         </div>
@@ -1131,8 +1387,8 @@ body.theme-chaos .tv-progress-fill { background:linear-gradient(90deg,#FF00FF,#0
     <!-- 悬浮控制栏 -->
     <div class="aks-ctrl-overlay" id="aksCtrlOverlay">
         <button class="ctrl-btn" onclick="prevLevel()">◀ PREV</button>
-        <button class="ctrl-btn primary" id="aksStartBtn" onclick="toggleTimer()">START CLOCK</button>
-        <button class="ctrl-btn" onclick="resetTimer()">RESET</button>
+        <button class="ctrl-btn primary" id="aksStartBtn" onclick="toggleTimer()">时间开始</button>
+        <button class="ctrl-btn" onclick="resetTimer()">充值</button>
         <button class="ctrl-btn" onclick="nextLevel()">NEXT ▶</button>
         <button class="ctrl-btn" onclick="switchView('blinds')">盲注结构</button>
     </div>
@@ -1159,10 +1415,10 @@ body.theme-chaos .tv-progress-fill { background:linear-gradient(90deg,#FF00FF,#0
             <div class="tv-blind-block highlight"><label>Small 小盲</label><div class="tv-bval" id="tvSmall">100</div></div>
             <div class="tv-blind-divider">/</div>
             <div class="tv-blind-block highlight"><label>Big 大盲</label><div class="tv-bval" id="tvBig">200</div></div>
-            <div class="tv-blind-divider" style="margin-left:16px;font-size:clamp(12px,1.8vw,28px);">ANTE</div>
-            <div class="tv-blind-block" style="margin-left:8px;"><label>前注</label><div class="tv-bval" id="tvAnte">200</div></div>
-            <div class="tv-blind-divider" style="margin-left:22px;font-size:clamp(12px,1.8vw,28px);">NEXT</div>
-            <div class="tv-blind-block" style="margin-left:8px;"><label>下一级</label><div class="tv-bval muted" id="tvNext">200/400</div></div>
+            <div class="tv-blind-divider" style="margin-left:clamp(4px,1vw,16px);font-size:clamp(12px,1.8vw,28px);">ANTE</div>
+            <div class="tv-blind-block" style="margin-left:clamp(2px,0.5vw,8px);"><label>前注</label><div class="tv-bval" id="tvAnte">200</div></div>
+            <div class="tv-blind-divider" style="margin-left:clamp(6px,1.5vw,22px);font-size:clamp(12px,1.8vw,28px);">NEXT</div>
+            <div class="tv-blind-block" style="margin-left:clamp(2px,0.5vw,8px);"><label>下一级</label><div class="tv-bval muted" id="tvNext">200/400</div></div>
         </div>
     </div>
     <div class="tv-footer" id="tvFooterContent" style="display:none;">
@@ -1202,6 +1458,32 @@ body.theme-chaos .tv-progress-fill { background:linear-gradient(90deg,#FF00FF,#0
     </div>
 </div>
 
+<!-- ════════════════════════════════════════
+     设置弹窗
+══════════════════════════════════════ -->
+<div class="modal-overlay" id="settingsModal">
+    <div class="modal-content" style="max-width:420px;">
+        <div class="modal-header">
+            <h3>⚙️ 设置 · SETTINGS</h3>
+            <button class="close-modal" onclick="closeSettingsModal()">✕</button>
+        </div>
+        <div class="settings-body">
+            <div class="settings-row">
+                <label>主名称</label>
+                <input type="text" id="settingAppName" maxlength="12" placeholder="例如：K18">
+            </div>
+            <div class="settings-row">
+                <label>副标题</label>
+                <input type="text" id="settingAppSubname" maxlength="12" placeholder="例如：德州扑克">
+            </div>
+        </div>
+        <div class="modal-actions">
+            <button class="ctrl-btn" style="flex:1;" onclick="closeSettingsModal()">取消</button>
+            <button class="ctrl-btn primary" style="flex:1;" onclick="saveSettings()">保存</button>
+        </div>
+    </div>
+</div>
+
 <!-- Toast & iOS tip -->
 <div class="end-toast" id="endToast">
     <h2>🏆 TOURNAMENT OVER</h2>
@@ -1227,6 +1509,39 @@ const THEMES = {
 };
 
 let currentTheme = localStorage.getItem('plp_theme') || 'wsop';
+
+/* ════════════════════════════════════════════════════════════
+   应用名称配置
+════════════════════════════════════════════════════════════ */
+function initAppName() {
+    const savedName    = localStorage.getItem('app_name')    || 'K18';
+    const savedSubname = localStorage.getItem('app_subname') || '德州扑克';
+    const mainEl = document.getElementById('appMainName');
+    const subEl  = document.getElementById('appSubName');
+    if (mainEl) mainEl.textContent = savedName;
+    if (subEl)  subEl.textContent = savedSubname;
+}
+
+function openSettingsModal() {
+    const nameEl = document.getElementById('settingAppName');
+    const subEl  = document.getElementById('settingAppSubname');
+    if (nameEl) nameEl.value = localStorage.getItem('app_name')    || 'K18';
+    if (subEl)  subEl.value  = localStorage.getItem('app_subname') || '德州扑克';
+    document.getElementById('settingsModal').style.display = 'flex';
+}
+function closeSettingsModal() {
+    document.getElementById('settingsModal').style.display = 'none';
+}
+function saveSettings() {
+    const nameVal = document.getElementById('settingAppName').value.trim();
+    const subVal  = document.getElementById('settingAppSubname').value.trim();
+    if (nameVal) localStorage.setItem('app_name', nameVal);
+    else localStorage.removeItem('app_name');
+    if (subVal) localStorage.setItem('app_subname', subVal);
+    else localStorage.removeItem('app_subname');
+    initAppName();
+    closeSettingsModal();
+}
 
 function setTheme(name) {
     currentTheme = name;
@@ -1939,10 +2254,10 @@ function renderModalBlinds() {
             ${mv}<button class="btn-delete-level" onclick="deleteLevel(${index})">✕</button></div>`;
         return `<div class="modal-level-row">
             <span class="modal-row-label">L${counter}</span>
-            <div class="form-group"><label>Small</label><input type="number" value="${item.small}" oninput="updateBlindData(${index},'small',this.value)"></div>
-            <div class="form-group"><label>Big</label><input type="number" value="${item.big}" oninput="updateBlindData(${index},'big',this.value)"></div>
-            <div class="form-group"><label>Ante</label><input type="number" value="${item.ante}" oninput="updateBlindData(${index},'ante',this.value)"></div>
-            <div class="form-group"><label>Time (min)</label><input type="number" value="${Math.floor(item.time/60)}" oninput="updateBlindData(${index},'time',this.value,true)"></div>
+            <div class="form-group"><label>小盲</label><input type="number" value="${item.small}" oninput="updateBlindData(${index},'small',this.value)"></div>
+            <div class="form-group"><label>大盲</label><input type="number" value="${item.big}" oninput="updateBlindData(${index},'big',this.value)"></div>
+            <div class="form-group"><label>前注</label><input type="number" value="${item.ante}" oninput="updateBlindData(${index},'ante',this.value)"></div>
+            <div class="form-group"><label>时间 (min)</label><input type="number" value="${Math.floor(item.time/60)}" oninput="updateBlindData(${index},'time',this.value,true)"></div>
             ${mv}<button class="btn-delete-level" onclick="deleteLevel(${index})">✕</button></div>`;
     }).join('');
 }
@@ -1991,6 +2306,7 @@ function dismissToast()  { document.getElementById('endToast').classList.remove(
 /* ════════════════════════════════════════════════════════════
    启动
 ════════════════════════════════════════════════════════════ */
+initAppName();
 init();
 </script>
 </body>
